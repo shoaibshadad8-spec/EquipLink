@@ -21,7 +21,7 @@ export async function issueAuthEmail(user, kind) {
     createdAt: Date.now()
   };
   store.authTokens.unshift(token);
-  const base = String( 'https://equip-link.abdallhomran.dev').replace(/\/$/, '');
+  const base = String(process.env.APP_PUBLIC_URL || 'http://localhost:5173').replace(/\/$/, '');
   const action = kind === 'verify_email' ? 'verify' : 'reset';
   const url = `${base}/?${action}=${encodeURIComponent(rawToken)}`;
   const safeName = String(user.name || '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
